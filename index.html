@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IRON CORE: PHANTOM 3D｜メダロット×フロントミッション風 3Dメカ・タクティカルバトル</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud">
+  <div class="top-bar pointer">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="title-tag">IRON CORE: <span>PHANTOM 3D</span></div>
+      <span id="stage-badge" class="stage-badge">STAGE 1 / 3</span>
+      <span id="turn-banner" class="turn-banner turn-player">PLAYER TURN 1</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn" id="btn-rot-l">⟲ 回転</button>
+      <button class="btn" id="btn-rot-r">⟳ 回転</button>
+      <button class="btn gold" id="btn-garage">🔧 3Dガレージ換装</button>
+      <button class="btn" id="btn-sound">🔊 SFX ON</button>
+      <button class="btn primary" id="btn-end-turn">ターン終了 ⏭</button>
+    </div>
+  </div>
+  <div class="bottom-dock">
+    <div class="unit-panel pointer">
+      <div class="unit-header">
+        <div class="unit-name" id="u-name">ユニットを選択</div>
+        <span id="u-status" style="font-size:0.72rem;color:var(--emerald);font-weight:700;">READY</span>
+      </div>
+      <div class="core-bar-wrap">
+        <div class="bar-label"><span id="u-core-name">AI CORE</span><span id="u-core-val">0%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="u-core-bar" style="width:0%;background:linear-gradient(90deg,#38bdf8,#a855f7);"></div></div>
+      </div>
+      <div class="parts-grid" id="u-parts"></div>
+    </div>
+    <div class="action-panel pointer">
+      <div class="action-row" id="action-buttons"></div>
+      <div class="log-box" id="log-box"></div>
+    </div>
+  </div>
+</div>
+<div id="garage-overlay">
+  <div class="garage-panel">
+    <h2><span>🔧 3D MECHA GARAGE</span><button class="btn" id="btn-close-garage">戦場へ戻る ✕</button></h2>
+    <div style="font-size:0.76rem;color:var(--muted);">左の3Dメカを見ながらパーツをリアルタイム換装！部位ごとに見た目と性能が変化します。</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn primary" id="g-unit-0">1番機：PHANTOM-01</button>
+      <button class="btn" id="g-unit-1">2番機：STRIKER-02</button>
+    </div>
+    <div class="slot-row"><label>HEAD（頭部：索敵・命中・大破ライン）</label><select id="sel-head"></select></div>
+    <div class="slot-row"><label>R-ARM（右腕武装）</label><select id="sel-rarm"></select></div>
+    <div class="slot-row"><label>L-ARM（左腕武装・盾・リペア）</label><select id="sel-larm"></select></div>
+    <div class="slot-row"><label>LEGS（脚部：移動力・回避・3D形状）</label><select id="sel-legs"></select></div>
+    <div class="slot-row"><label>AI CORE（メダル：必殺オーバードライブ）</label><select id="sel-core"></select></div>
+    <div class="slot-row"><label>PAINT（機体カラー）</label><select id="sel-color"></select></div>
+    <div class="stat-preview" id="garage-stats"></div>
+    <button class="btn primary" id="btn-apply-garage">換装を確定して戦場へ！</button>
+  </div>
+</div>
+<div id="cutin">PART DESTROYED!!</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
